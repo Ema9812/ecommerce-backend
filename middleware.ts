@@ -1,0 +1,23 @@
+import type { NextRequest } from "next/server";
+
+// Atrapo el OPTIONS (preflight) que manda el navegador antes del request real
+export function middleware(req: NextRequest) {
+  if (req.method == "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Credentials": "true",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+        "Access-Control-Allow-Headers":
+          req.headers.get("Access-Control-Request-Headers") || "",
+        Vary: "Access-Control-Request-Headers",
+        "Content-Length": "0",
+      },
+    });
+  }
+}
+
+export const config = {
+  matcher: ["/api/:path*"],
+};

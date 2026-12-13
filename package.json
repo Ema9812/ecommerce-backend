@@ -1,0 +1,36 @@
+{
+  "name": "ecommerce-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "ava"
+  },
+  "dependencies": {
+    "@sendgrid/mail": "^8.1.0",
+    "airtable": "^0.12.2",
+    "algoliasearch": "^4.24.0",
+    "firebase-admin": "^13.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mercadopago": "^2.1.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "yup": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "ava": "^6.1.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.6.0"
+  },
+  "ava": {
+    "extensions": ["ts"],
+    "nodeArguments": ["--import=tsx"],
+    "files": ["tests/**/*.test.ts"]
+  }
+}
