@@ -1,0 +1,342 @@
+{
+	"info": {
+		"_postman_id": "9e59af1a-0a3a-4485-b009-6f31877bb73a",
+		"name": "E-commerce API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "54417933",
+		"description": "Colección del desafío E-commerce: Backend. Para los endpoints con login: mandá POST /auth, después POST /auth/token con el código que te llega por mail, y pegá el token en la variable `token` de la colección (pestaña Variables)."
+	},
+	"item": [
+		{
+			"name": "POST /auth",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"emanuelalejandro484@gmail.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/auth",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"auth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST /auth/token",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"emanuelalejandro484@gmail.com\",\r\n  \"code\": 22792\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/auth/token",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"auth",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /me",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/me",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PATCH /me",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Ema\",\r\n  \"phone\": \"1122334455\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/me",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PATCH /me/address",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"street\": \"Calle Falsa\",\r\n  \"number\": \"123\",\r\n  \"city\": \"Temperley\",\r\n  \"province\": \"Buenos Aires\",\r\n  \"zipCode\": \"1834\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/me/address",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"me",
+						"address"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /search",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/search?q&offset=0&limit=10",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"search"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": null
+						},
+						{
+							"key": "offset",
+							"value": "0"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /sync",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/sync",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"sync"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /products/:id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/products/recCpwPiwPnlHlMI9",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"products",
+						"recCpwPiwPnlHlMI9"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST /order",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/order?productId=recCpwPiwPnlHlMI9",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"order"
+					],
+					"query": [
+						{
+							"key": "productId",
+							"value": "recCpwPiwPnlHlMI9"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /me/orders",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/me/orders",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"me",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /order/:orderId",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/order/Q0U4gLtzB6ZZjgtWyJQK",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"order",
+						"Q0U4gLtzB6ZZjgtWyJQK"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST /ipn/mercadopago",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "https://ecommerce-backend-ochre-pi.vercel.app/api/ipn/mercadopago",
+					"protocol": "https",
+					"host": [
+						"ecommerce-backend-ochre-pi",
+						"vercel",
+						"app"
+					],
+					"path": [
+						"api",
+						"ipn",
+						"mercadopago"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
