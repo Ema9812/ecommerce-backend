@@ -44,3 +44,17 @@ export async function syncProducts() {
   await productsIndex.saveObjects(objects);
   return objects.length;
 }
+
+// Devuelve todos los IDs de productos (lo usa el SSG del front)
+export async function getAllProductIds(): Promise<string[]> {
+  const ids: string[] = [];
+
+  await productsIndex.browseObjects({
+    attributesToRetrieve: ["objectID"],
+    batch: (hits) => {
+      hits.forEach((hit) => ids.push(hit.objectID));
+    },
+  });
+
+  return ids;
+}
