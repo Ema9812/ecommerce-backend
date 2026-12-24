@@ -15,8 +15,9 @@ export const tokenBodySchema = object({
 export const updateMeSchema = object({
   name: string().min(1),
   phone: string(),
+  address: string(),
 })
-  .noUnknown("Solo podés modificar name y phone")
+  .noUnknown("Solo podés modificar name, phone y address")
   .strict(); // strict para que no borre los campos de más y tire error
 
 // PATCH /me/address
